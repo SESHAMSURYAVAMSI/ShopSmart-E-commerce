@@ -5,11 +5,11 @@ import { getProducts, getCategories } from "@/lib/api";
 import { Product } from "@/types/product";
 import ProductCard from "@/components/ProductCard";
 import FilterBar from "@/components/FilterBar";
+import { motion } from "framer-motion";
 
 export default function Home() {
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<string[]>([]);
-
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("");
   const [sort, setSort] = useState("");
@@ -23,23 +23,14 @@ export default function Home() {
     p.title.toLowerCase().includes(search.toLowerCase())
   );
 
-  if (category) {
-    filtered = filtered.filter(
-      (p) => p.category === category
-    );
-  }
+  if (category)
+    filtered = filtered.filter((p) => p.category === category);
 
-  if (sort === "low") {
-    filtered = [...filtered].sort(
-      (a, b) => a.price - b.price
-    );
-  }
+  if (sort === "low")
+    filtered = [...filtered].sort((a, b) => a.price - b.price);
 
-  if (sort === "high") {
-    filtered = [...filtered].sort(
-      (a, b) => b.price - a.price
-    );
-  }
+  if (sort === "high")
+    filtered = [...filtered].sort((a, b) => b.price - a.price);
 
   return (
     <main className="p-6">
@@ -53,11 +44,22 @@ export default function Home() {
         categories={categories}
       />
 
-      <div className="grid grid-cols-4 gap-4">
+      <motion.div
+        initial="hidden"
+        animate="show"
+        variants={{
+          hidden: { opacity: 0 },
+          show: {
+            opacity: 1,
+            transition: { staggerChildren: 0.1 },
+          },
+        }}
+        className="grid grid-cols-4 gap-4"
+      >
         {filtered.map((p) => (
           <ProductCard key={p.id} product={p} />
         ))}
-      </div>
+      </motion.div>
     </main>
   );
 }

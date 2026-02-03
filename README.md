@@ -1,6 +1,6 @@
 # ShopSmart – E-commerce App
 
-Live: https://shopsmart.vercel.app
+Live: https://shop-smart-e-commerce-liart.vercel.app/
 
 ## Features
 - Product listing from API
