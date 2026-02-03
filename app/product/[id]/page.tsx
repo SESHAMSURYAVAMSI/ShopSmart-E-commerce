@@ -5,6 +5,10 @@ import { useParams } from "next/navigation";
 import { Product } from "@/types/product";
 import { useCart } from "@/context/CartContext";
 import Toast from "@/components/Toast";
+import { useWishlist } from "@/context/WishlistContext";
+import { useRecent } from "@/context/RecentContext";
+
+
 
 export default function ProductPage() {
   const params = useParams();
@@ -14,13 +18,21 @@ export default function ProductPage() {
   const { addToCart } = useCart();
   const [showToast, setShowToast] = useState(false);
   const [loading, setLoading] = useState(false);
+  const { addToWishlist } = useWishlist();
+  const { addRecent } = useRecent();
+
+
 
   useEffect(() => {
     if (!id) return;
 
     fetch(`https://fakestoreapi.com/products/${id}`)
       .then((res) => res.json())
-      .then((data) => setProduct(data));
+      .then((data) => {
+  setProduct(data);
+  addRecent(data);
+});
+
   }, [id]);
 
   if (!product) return <p className="p-6">Loading...</p>;
@@ -52,6 +64,13 @@ export default function ProductPage() {
       >
         {loading ? "Added!" : "Add to Cart"}
       </button>
+      <button
+  onClick={() => addToWishlist(product)}
+  className="ml-4 px-4 py-2 border"
+>
+  ❤️ Add to Wishlist
+</button>
+
 
       {showToast && <Toast message="Added to cart 🛒" />}
     </div>

@@ -2,6 +2,13 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import { CartProvider } from "@/context/CartContext";
 import { OrderProvider } from "@/context/OrderContext";
+import { WishlistProvider } from "@/context/WishlistContext";
+import { ThemeProvider } from "@/context/ThemeContext";
+import { RecentProvider } from "@/context/RecentContext";
+import { ClerkProvider } from "@clerk/nextjs";
+
+
+
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -16,14 +23,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html>
       <body>
+        <ClerkProvider>
+        <ThemeProvider>
         <OrderProvider>
           <CartProvider>
-            <Navbar />
-            {children}
-          </CartProvider>
-        </OrderProvider>
+            <WishlistProvider>
+              <RecentProvider>
+                <Navbar />
+              {children}
+            </RecentProvider>
+          </WishlistProvider>
+        </CartProvider>
+      </OrderProvider>
+        </ThemeProvider>
+        </ClerkProvider>
       </body>
     </html>
   );

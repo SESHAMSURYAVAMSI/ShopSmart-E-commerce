@@ -4,11 +4,15 @@ import { useCart } from "@/context/CartContext";
 import { useOrders } from "@/context/OrderContext";
 import { useState } from "react";
 import { v4 as uuid } from "uuid";
+import { useUser } from "@clerk/nextjs";
+
 
 export default function Checkout() {
   // const { cart } = useCart();
   const { addOrder } = useOrders();
 const { cart, clearCart } = useCart();
+const { user } = useUser();
+
 
 
   const [name, setName] = useState("");
@@ -67,7 +71,7 @@ const { cart, clearCart } = useCart();
           Place Order
         </button> */}
 
-        <button
+        {/* <button
   disabled={!name || !email || !address}
   onClick={() => {
     const newOrder = {
@@ -86,7 +90,35 @@ const { cart, clearCart } = useCart();
   className="bg-green-600 text-white px-6 py-2 disabled:opacity-50"
 >
   Place Order
+</button> */}
+
+<button
+  disabled={!name || !email || !address}
+  onClick={async () => {
+    const orderData = {
+      userId: user?.id,
+      items: cart,
+      total,
+      date: new Date().toISOString(),
+      address,
+    };
+
+    await fetch("/api/orders", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(orderData),
+    });
+
+    clearCart();
+    setSuccess(true);
+  }}
+  className="bg-green-600 text-white px-6 py-2 disabled:opacity-50"
+>
+  Place Order
 </button>
+
 
       </div>
 
