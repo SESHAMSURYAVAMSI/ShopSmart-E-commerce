@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { Product } from "@/types/product";
+import { Pencil, Trash2 } from "lucide-react";
+
 
 export default function Admin() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -145,25 +147,7 @@ export default function Admin() {
                   {p.category}
                 </td>
                 <td className="p-4">
-                  <div className="flex gap-3">
-                    <button
-                      onClick={() =>
-                        setEditingProduct(p)
-                      }
-                      className="bg-indigo-100 text-indigo-700 px-4 py-1 rounded-full hover:bg-indigo-200 transition"
-                    >
-                      Edit
-                    </button>
-
-                    <button
-                      onClick={() =>
-                        deleteProduct(p.id)
-                      }
-                      className="bg-red-100 text-red-600 px-4 py-1 rounded-full hover:bg-red-200 transition"
-                    >
-                      Delete
-                    </button>
-                  </div>
+                  
                 </td>
               </tr>
             ))}
