@@ -71,22 +71,22 @@ export default function ProductCard({ product }: { product: Product }) {
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.97 }}
       transition={{ duration: 0.3 }}
-      className="border p-4 rounded-lg shadow hover:shadow-lg bg-white"
+      className="bg-white rounded-xl shadow-md hover:shadow-xl transition transform hover:-translate-y-1 p-4"
     >
       <Image
         src={product.image}
         alt={product.title}
         width={150}
         height={150}
-        className="mx-auto"
+        className="h-40 mx-auto object-contain mb-3"
       />
 
       <h2 className="mt-2 text-sm">{product.title}</h2>
       <p className="font-bold">₹ {product.price}</p>
 
       <Link href={`/product/${product.id}`}>
-        <button className="bg-blue-500 text-white px-3 py-1 mt-2 rounded">
-          View
+        <button className="mt-2 w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700">
+          View Product
         </button>
       </Link>
     </motion.div>

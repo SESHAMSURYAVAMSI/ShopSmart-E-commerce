@@ -18,7 +18,8 @@ export default function Navbar() {
   );
 
   return (
-    <nav className="flex items-center justify-between p-4 bg-black text-white dark:bg-gray-900">
+    // <nav className="flex items-center justify-between p-4 bg-black text-white dark:bg-gray-900">
+      <nav className= "flex items-center justify-between px-8 py-4 bg-gradient-to-r from-indigo-600 to-purple-600  text-white shadow-lg">
       <div className="flex gap-6 items-center">
         <Link href="/" className="font-bold text-lg">
           ShopSmart
@@ -52,7 +53,7 @@ export default function Navbar() {
           <UserButton afterSignOutUrl="/" />
         ) : (
           <SignInButton mode="modal">
-            <button className="border px-3 py-1">
+            <button className="bg-white text-indigo-600 px-4 py-1 rounded-full font-semibold">
               Login
             </button>
           </SignInButton>
